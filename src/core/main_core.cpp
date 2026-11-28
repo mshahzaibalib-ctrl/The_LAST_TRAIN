@@ -3,8 +3,12 @@
 #include "logger.h"
 #include "viewer_iface.h"
 #include <iostream>
+#include <filesystem>
 
 int main() {
+    // Make sure the out/ folder exists for save files and the summary
+    std::filesystem::create_directories("out");
+
     // Player State Primitives
     int playerFloor = 1;
     int playerRoom = 1;
@@ -38,9 +42,9 @@ int main() {
         return 1;
     }
 
-    std::cout << "===========================================\n";
-    std::cout << " THE LAST TRAIN - SIMULATION INITIALIZED   \n";
-    std::cout << "===========================================\n";
+    // Show the building architecture after the player has chosen floor and room
+    renderBuildingFile(mapFile);
+    std::cout << "You start at F" << playerFloor << "-R" << playerRoom << "\n";
 
     runSimulation(playerFloor, playerRoom, energy, time, score,
                   inventory, inventoryCount, objectives, emergencyTripsLeft,
